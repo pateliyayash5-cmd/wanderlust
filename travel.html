@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travel - Book Bus, Train & Flights</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Glassmorphism Theme */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .travel-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .travel-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .travel-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: all 0.3s;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .travel-nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .travel-nav-item.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .travel-nav-item i {
+            font-size: 1.2rem;
+        }
+
+        .travel-nav-item span {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .user-actions a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .user-actions a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .booking-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 5%;
+            text-align: center;
+            color: #fff;
+        }
+
+        .booking-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 1100px;
+            margin: -3rem auto 0;
+            padding: 1rem;
+            border-radius: 20px;
+            display: flex;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-field {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            gap: 1rem;
+        }
+
+        .search-field:last-of-type {
+            border-right: none;
+        }
+
+        .search-field i {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+
+        .search-field input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1.1rem;
+            font-family: inherit;
+            background: transparent;
+            color: #fff;
+        }
+
+        .search-field input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-btn-large {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            border: none;
+            padding: 0 3rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 0 16px 16px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .search-btn-large:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(245, 87, 108, 0.6);
+        }
+
+        .offers-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .offers-section h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .offer-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .offer-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .offer-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .offer-details p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-code {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border: 1px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+                margin-top: -2rem;
+            }
+
+            .search-field {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .search-btn-large {
+                padding: 1.5rem;
+                border-radius: 0 0 16px 16px;
+            }
+
+            .travel-nav {
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="travel-header">
+        <a href="/" class="logo">Wanderlust</a>
+        <nav class="travel-nav">
+            <a href="#" class="travel-nav-item active" data-mode="bus">
+                <i class="fas fa-bus"></i>
+                <span>BUS TICKETS</span>
+            </a>
+            <a href="#" class="travel-nav-item" data-mode="train">
+                <i class="fas fa-train"></i>
+                <span>TRAIN TICKETS</span>
+            </a>
+            <a href="#" class="travel-nav-item" data-mode="flights">
+                <i class="fas fa-plane"></i>
+                <span>FLIGHTS</span>
+            </a>
+        </nav>
+        <div class="user-actions">
+            <a href="/" style="text-decoration: none; color: #d84e55; font-weight: 600;">Back to Home</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="booking-hero">
+            <h1 id="hero-title">India's No. 1 Online Bus Ticket Booking Site</h1>
+            <p>Reliable and fast bookings for your next trip</p>
+        </section>
+
+        <section class="search-container">
+            <div class="search-field">
+                <i class="fas fa-bus" id="from-icon"></i>
+                <input type="text" placeholder="From" id="from-input">
+            </div>
+            <div class="search-field">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" placeholder="To" id="to-input">
+            </div>
+            <div class="search-field">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="text" placeholder="Date" onfocus="(this.type='date')" onblur="(this.type='text')">
+            </div>
+            <button class="search-btn-large">SEARCH</button>
+        </section>
+
+        <section class="offers-section">
+            <h2>Trending Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=200&auto=format&fit=crop"
+                        alt="Bus Offer">
+                    <div class="offer-details">
+                        <h4>Save up to $10 on bus tickets</h4>
+                        <p>Valid on all bus bookings</p>
+                        <span class="promo-code">BUS10</span>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1474487056435-09b9f582c3f5?q=80&w=200&auto=format&fit=crop"
+                        alt="Train Offer">
+                    <div class="offer-details">
+                        <h4>Zero cancellation on trains</h4>
+                        <p>Peace of mind for your journey</p>
+                        <span class="promo-code">FREEZ</span>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?q=80&w=200&auto=format&fit=crop"
+                        alt="Flight Offer">
+                    <div class="offer-details">
+                        <h4>Flat $50 off on flights</h4>
+                        <p>Limited period offer</p>
+                        <span class="promo-code">FLYHIGH</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results-area" class="offers-section hidden">
+            <!-- Mock results will be shown here -->
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll('.travel-nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const mode = item.dataset.mode;
+
+                // Update active state
+                document.querySelectorAll('.travel-nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                // Update UI based on mode
+                const title = document.getElementById('hero-title');
+                const fromIcon = document.getElementById('from-icon');
+
+                if (mode === 'bus') {
+                    title.textContent = "India's No. 1 Online Bus Ticket Booking Site";
+                    fromIcon.className = "fas fa-bus";
+                } else if (mode === 'train') {
+                    title.textContent = "Book Train Tickets with Ease";
+                    fromIcon.className = "fas fa-train";
+                } else {
+                    title.textContent = "Search and Book Cheap Flights";
+                    fromIcon.className = "fas fa-plane";
+                }
+            });
+        });
+
+        document.querySelector('.search-btn-large').addEventListener('click', () => {
+            const resultsArea = document.getElementById('results-area');
+            const mode = document.querySelector('.travel-nav-item.active').dataset.mode;
+
+            resultsArea.classList.remove('hidden');
+            resultsArea.innerHTML = `
+                <h2>Available ${mode.charAt(0).toUpperCase() + mode.slice(1)} Options</h2>
+                <div style="margin-top: 2rem;">
+                    <div class="offer-card" style="border-left-color: #333; margin-bottom: 1rem;">
+                        <div class="offer-details" style="flex: 1;">
+                            <h4>Express ${mode.toUpperCase()} - 101</h4>
+                            <p>Departure: 08:30 AM | Arrival: 02:00 PM</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.5rem; font-weight: 700;">$${Math.floor(Math.random() * 200) + 20}</div>
+                            <button class="btn btn-danger">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="offer-card" style="border-left-color: #333;">
+                        <div class="offer-details" style="flex: 1;">
+                            <h4>Royal ${mode.toUpperCase()} - Deluxe</h4>
+                            <p>Departure: 06:00 PM | Arrival: 11:30 PM</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.5rem; font-weight: 700;">$${Math.floor(Math.random() * 300) + 50}</div>
+                            <button class="btn btn-danger">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            resultsArea.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Tours & Travel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Landing Choice Overlay -->
+    <div id="landing-overlay" class="landing-overlay">
+        <div class="landing-content">
+            <h1>Where will your next adventure take you?</h1>
+            <div class="choice-container">
+                <button class="choice-btn" data-choice="tours">
+                    <i class="fas fa-route"></i>
+                    <span>Tours</span>
+                </button>
+                <div class="divider">OR</div>
+                <button class="choice-btn" data-choice="travel">
+                    <i class="fas fa-plane"></i>
+                    <span>Travel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden initially) -->
+    <div id="main-content" class="hidden">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">Wanderlust</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#" id="auth-btn">Sign Up / Login</a></li>
+                <li><a href="/cart" class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart <span
+                            id="cart-count">0</span></a></li>
+                
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+
+        <!-- Home Section (Slider) -->
+        <section id="home" class="home-section">
+            <div class="slider-container">
+                <div class="slide active"
+                    style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop');">
+                    <div class="slide-content">
+                        <h2>Explore the World</h2>
+                        <p>Discover new places and experiences.</p>
+                    </div>
+                </div>
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1499678329028-101435549a4e?q=80&w=2070&auto=format&fit=crop');">
+                    <div class="slide-content">
+                        <h2>Adventure Awaits</h2>
+                        <p>Book your dream vacation today.</p>
+                    </div>
+                </div>
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2073&auto=format&fit=crop');">
+                    <div class="slide-content">
+                        <h2>Paris, France</h2>
+                        <p>Experience the city of love.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Section -->
+        <section id="destinations" class="destinations-section">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="beach">Beach</button>
+                    <button class="filter-btn" data-filter="heritage">Heritage</button>
+                    <button class="filter-btn" data-filter="nature">Nature</button>
+                    <button class="filter-btn" data-filter="mountains">Mountains</button>
+                </div>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- Goa -->
+                <div class="destination-card" data-region="beach">
+                    <div class="card-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=2074&auto=format&fit=crop');">
+                    </div>
+                    <div class="card-content">
+                        <h3>Goa</h3>
+                        <p>Beaches, nightlife, and Portuguese heritage.</p>
+                        <button class="btn btn-danger know-more-btn" data-dest="goa">Know More</button>
+                    </div>
+                </div>
+
+                <!-- Jaipur -->
+                <div class="destination-card" data-region="heritage">
+                    <div class="card-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1599661046289-e31897846e41?q=80&w=2070&auto=format&fit=crop');">
+                    </div>
+                    <div class="card-content">
+                        <h3>Jaipur, Rajasthan</h3>
+                        <p>The Pink City with royal palaces.</p>
+                        <button class="btn btn-danger know-more-btn" data-dest="jaipur">Know More</button>
+                    </div>
+                </div>
+
+                <!-- Kerala -->
+                <div class="destination-card" data-region="nature">
+                    <div class="card-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=2128&auto=format&fit=crop');">
+                    </div>
+                    <div class="card-content">
+                        <h3>Kerala</h3>
+                        <p>God's Own Country with backwaters.</p>
+                        <button class="btn btn-danger know-more-btn" data-dest="kerala">Know More</button>
+                    </div>
+                </div>
+
+                <!-- Kashmir -->
+                <div class="destination-card" data-region="mountains">
+                    <div class="card-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1605640840605-14ac1855827b?q=80&w=2062&auto=format&fit=crop');">
+                    </div>
+                    <div class="card-content">
+                        <h3>Kashmir</h3>
+                        <p>Paradise on Earth with snow-capped beauty.</p>
+                        <button class="btn btn-danger know-more-btn" data-dest="kashmir">Know More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="packages-section">
+            <div class="section-header">
+                <h2>Our Packages</h2>
+                <div class="filters">
+                    <button class="pkg-filter-btn active" data-filter="all">All</button>
+                    <button class="pkg-filter-btn" data-filter="couple">Couple</button>
+                    <button class="pkg-filter-btn" data-filter="family">Family</button>
+                    <button class="pkg-filter-btn" data-filter="group">Group</button>
+                </div>
+            </div>
+
+            <div class="packages-list">
+                <!-- Honeymoon Package -->
+                <div class="package-item" data-type="couple">
+                    <div class="pkg-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae99?q=80&w=2070&auto=format&fit=crop');">
+                        <span class="badge">Bestseller</span>
+                    </div>
+                    <div class="pkg-details">
+                        <h3>Goa Romantic Escape</h3>
+                        <div class="pkg-meta">
+                            <span><i class="fas fa-clock"></i> 5 Days / 4 Nights</span>
+                            <span><i class="fas fa-user-friends"></i> Couple</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Goa</span>
+                        </div>
+                        <p>Perfect for honeymoons with beach sunset, candlelight dinners, and private villa stay.</p>
+
+                        <div class="pkg-options">
+                            <label>Stay Detail:</label>
+                            <select class="hotel-stars">
+                                <option value="3">3 Star Resort</option>
+                                <option value="4" selected>4 Star Resort</option>
+                                <option value="5">5 Star Luxury</option>
+                            </select>
+
+                            <div class="extras">
+                                <label><input type="checkbox" name="flower"> Flower Decoration</label>
+                                <label><input type="checkbox" name="candlelight"> Candlelight Dinner</label>
+                            </div>
+                        </div>
+
+                        <div class="pkg-action">
+                            <span class="price">₹89,999</span>
+                            <button class="btn btn-primary add-to-cart" data-pkg-id="1"
+                                data-pkg-name="Goa Romantic Escape" data-pkg-price="89999">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Package -->
+                <div class="package-item" data-type="family">
+                    <div class="pkg-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1502086223501-7ea24ec83abc?q=80&w=2070&auto=format&fit=crop');">
+                        <span class="badge">Popular</span>
+                    </div>
+                    <div class="pkg-details">
+                        <h3>Jaipur Heritage Tour</h3>
+                        <div class="pkg-meta">
+                            <span><i class="fas fa-clock"></i> 7 Days / 6 Nights</span>
+                            <span><i class="fas fa-users"></i> Family (4-6)</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Rajasthan</span>
+                        </div>
+                        <p>Explore royal palaces, forts, and rich culture with comfortable family stays.</p>
+
+                        <div class="pkg-options">
+                            <label>Accommodation:</label>
+                            <select class="hotel-stars">
+                                <option value="3">Comfort Villa</option>
+                                <option value="4" selected>Premium Suite</option>
+                                <option value="5">Grand Family Penthouse</option>
+                            </select>
+
+                            <div class="extras">
+                                <label><input type="checkbox" name="bunk"> Bunk Beds</label>
+                                <label><input type="checkbox" name="babysitting"> Babysitting Service</label>
+                            </div>
+                        </div>
+
+                        <div class="pkg-action">
+                            <span class="price">₹1,49,999</span>
+                            <button class="btn btn-primary add-to-cart" data-pkg-id="2"
+                                data-pkg-name="Jaipur Heritage Tour" data-pkg-price="149999">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group Package -->
+                <div class="package-item" data-type="group">
+                    <div class="pkg-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1539635278303-d4002c07dee3?q=80&w=2070&auto=format&fit=crop');">
+                        <span class="badge">Value</span>
+                    </div>
+                    <div class="pkg-details">
+                        <h3>Kashmir Adventure</h3>
+                        <div class="pkg-meta">
+                            <span><i class="fas fa-clock"></i> 10 Days / 9 Nights</span>
+                            <span><i class="fas fa-users-cog"></i> Group (10+)</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Kashmir</span>
+                        </div>
+                        <p>Experience snow activities, Dal Lake, and mountain adventures with your group.</p>
+
+                        <div class="pkg-options">
+                            <label>Base Camp:</label>
+                            <select class="hotel-stars">
+                                <option value="3">Traveler's Inn</option>
+                                <option value="4" selected>Boutique Hotel</option>
+                                <option value="5">Luxury Lodge</option>
+                            </select>
+
+                            <div class="extras">
+                                <label><input type="checkbox" name="guide"> Private Guide</label>
+                                <label><input type="checkbox" name="party"> Farewell Party</label>
+                            </div>
+                        </div>
+
+                        <div class="pkg-action">
+                            <span class="price">$1,800 <small>(per person)</small></span>
+                            <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <!-- Destination Detail Modal -->
+    <div id="dest-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Destination Name</h2>
+            <div id="map-container">
+                <!-- Map embed will go here -->
+            </div>
+            <div id="wiki-content">
+                <!-- Wiki content will go here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content auth-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <input type="text" placeholder="Username" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <form id="signup-form" class="auth-form">
+                <input type="text" id="signup-username" placeholder="Username" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <small class="hint">Password > 8 chars, 1 special char</small>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Honeymoon Discount Modal -->
+    <div id="discount-modal" class="modal">
+        <div class="modal-content discount-content">
+            <span class="close-modal">&times;</span>
+            <h2>💖 Honeymoon Special!</h2>
+            <p>Congratulations on your togetherness!</p>
+            <div class="discount-code">LOVE2024</div>
+            <p>Use code for 20% off!</p>
+            <button class="btn btn-primary close-discount">Got it!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
